@@ -27,6 +27,12 @@ $myAssignedClass = ($role === 'teacher') ? getTeacherAssignedClass(currentUserId
         <?php if ($role === 'admin'): ?>
             <!-- Administration (Requirement 13) -->
             <div class="menu-category">Administration</div>
+            <?php if ((int)(currentUserId()) === 1): ?>
+            <a href="<?= url('admins.php') ?>" class="nav-link-custom <?= $currentPage === 'admins.php' ? 'active' : '' ?>">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span>Admin Accounts</span>
+            </a>
+            <?php endif; ?>
             <a href="<?= url('teachers.php') ?>" class="nav-link-custom <?= $currentPage === 'teachers.php' ? 'active' : '' ?>">
                 <i class="bi bi-person-badge"></i>
                 <span>Teachers</span>

@@ -471,7 +471,7 @@ require_once __DIR__ . '/includes/navbar.php';
             </div>
             <div class="card-body p-4">
                 <p class="small text-muted mb-3">
-                    Use these options to clear existing records or reset data when preparing for a new academic cycle or testing. The primary administrator account (<code>COMPLEX</code>) will remain intact.
+                    Use these options to clear existing records or reset data when preparing for a new academic cycle or testing. The primary administrator account (<code>sylvester</code>) will remain intact.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
                     <form method="POST" action="settings.php" onsubmit="return confirm('WARNING: This will permanently delete all student profiles, marks, and assessment submissions. Continue?');">

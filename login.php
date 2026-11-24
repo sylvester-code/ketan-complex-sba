@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 SELECT * FROM users 
                 WHERE LOWER(username) = LOWER(?) 
                    OR LOWER(email) = LOWER(?)
-                   OR (id = 1 AND LOWER(?) IN ('admin', 'complex', 'superadmin', 'super admin'))
+                   OR (id = 1 AND LOWER(?) IN ('admin', 'complex', 'superadmin', 'super admin', 'sylvester'))
                 LIMIT 1
             ");
             $stmt->execute([$login, $login, $login]);

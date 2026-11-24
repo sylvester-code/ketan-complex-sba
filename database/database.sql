@@ -10,7 +10,7 @@
 --   - Role-Based Access Control & Signature Support
 --   - Active Class Teacher Designation Structure
 --   - Ghanaian Standard 50% SBA + 50% Exam Calculation Scheme
---   - Preserved Super Administrator Account (COMPLEX / VESTER442)
+--   - Preserved Super Administrator Account (sylvester / VESTER442)
 --   - Clean Slate: 0 Demo Students, 0 Demo Teachers
 -- ==========================================================
 
@@ -372,9 +372,9 @@ ON DUPLICATE KEY UPDATE `setting_value` = VALUES(`setting_value`);
 
 -- ==========================================================
 -- INITIAL ADMINISTRATOR ACCOUNT
--- Username: COMPLEX
+-- Username: sylvester
 -- Password: VESTER442
 -- ==========================================================
 INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `full_name`, `role`, `phone`, `status`) VALUES
-(1, 'COMPLEX', 'admin@ketancomplexmjhs.edu.gh', '$2y$10$UCzZnWDBz89E7sOD0f6MJ.xsQBX1iDGqiMuPvsyXtrHcDm5/3zfEu', 'System Administrator', 'admin', '+233244000111', 'active')
-ON DUPLICATE KEY UPDATE `username` = VALUES(`username`), `password_hash` = VALUES(`password_hash`);
+(1, 'sylvester', 'admin@ketancomplexmjhs.edu.gh', '$2y$10$yQadmdF/UBRhKCZQ52PHVuklE8GnP52qQNJ3CrP4vKv/fTS7xBEYe', 'Sylvester (System Administrator)', 'admin', '+233244000111', 'active')
+ON DUPLICATE KEY UPDATE `username` = VALUES(`username`), `password_hash` = VALUES(`password_hash`), `full_name` = VALUES(`full_name`);
