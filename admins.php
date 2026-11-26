@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $fullName  = trim($_POST['full_name'] ?? '');
         $email     = trim($_POST['email'] ?? '');
         $phone     = trim($_POST['phone'] ?? '');
-        $status    = in_array($_POST['status'] ?? '', ['active', 'inactive']) ? $_POST['status'] : 'active';
+        // Always keep admin accounts active so they can log in anytime
         $newPass   = $_POST['password'] ?? '';
         $confirmPw = $_POST['confirm_password'] ?? '';
 
@@ -99,11 +99,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             try {
                 if (!empty($newPass)) {
                     $hash = password_hash($newPass, PASSWORD_BCRYPT);
-                    $stmt = $db->prepare("UPDATE users SET full_name=?, email=?, phone=?, status=?, password_hash=? WHERE id=? AND role='admin'");
-                    $stmt->execute([$fullName, $email, $phone, $status, $hash, $id]);
+                    $stmt = $db->prepare("UPDATE users SET full_name=?, email=?, phone=?, status='active', password_hash=? WHERE id=? AND role='admin'");
+                    $stmt->execute([$fullName, $email, $phone, $hash, $id]);
                 } else {
-                    $stmt = $db->prepare("UPDATE users SET full_name=?, email=?, phone=?, status=? WHERE id=? AND role='admin'");
-                    $stmt->execute([$fullName, $email, $phone, $status, $id]);
+                    $stmt = $db->prepare("UPDATE users SET full_name=?, email=?, phone=?, status='active' WHERE id=? AND role='admin'");
+                    $stmt->execute([$fullName, $email, $phone, $id]);
                 }
                 logActivity('UPDATE_ADMIN', "Updated admin account ID: {$id} ({$fullName})", 'users', $id);
                 flash('success', "Admin account for <strong>{$fullName}</strong> updated successfully.");
@@ -346,10 +346,10 @@ require_once __DIR__ . '/includes/navbar.php';
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-bold">Account Status</label>
-                            <select name="status" id="editStatus" class="form-select">
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
+                            <div class="form-control bg-light text-success fw-bold" style="pointer-events:none;">
+                                <i class="bi bi-check-circle-fill me-1"></i> Always Active
+                            </div>
+                            <div class="form-text small">Accounts created by admins are always kept active.</div>
                         </div>
                         <div class="col-12">
                             <hr class="my-1">
@@ -395,7 +395,6 @@ function openEditModal(admin) {
     document.getElementById('editUsername').value  = admin.username;
     document.getElementById('editEmail').value     = admin.email;
     document.getElementById('editPhone').value     = admin.phone || '';
-    document.getElementById('editStatus').value    = admin.status;
     document.getElementById('editPassword').value  = '';
     document.getElementById('editPasswordConfirm').value = '';
     new bootstrap.Modal(document.getElementById('editAdminModal')).show();

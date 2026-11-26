@@ -61,17 +61,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $email    = trim($_POST['email'] ?? '');
         $phone    = trim($_POST['phone'] ?? '');
         $role     = $_POST['role'] ?? 'teacher';
-        $status   = $_POST['status'] ?? 'active';
+        // Always keep accounts active so users can log in anytime
         $newPass  = $_POST['password'] ?? '';
 
         try {
             if (!empty($newPass)) {
                 $hash = password_hash($newPass, PASSWORD_BCRYPT);
-                $stmt = $db->prepare("UPDATE users SET full_name = ?, email = ?, phone = ?, role = ?, status = ?, password_hash = ? WHERE id = ?");
-                $stmt->execute([$fullName, $email, $phone, $role, $status, $hash, $id]);
+                $stmt = $db->prepare("UPDATE users SET full_name = ?, email = ?, phone = ?, role = ?, status = 'active', password_hash = ? WHERE id = ?");
+                $stmt->execute([$fullName, $email, $phone, $role, $hash, $id]);
             } else {
-                $stmt = $db->prepare("UPDATE users SET full_name = ?, email = ?, phone = ?, role = ?, status = ? WHERE id = ?");
-                $stmt->execute([$fullName, $email, $phone, $role, $status, $id]);
+                $stmt = $db->prepare("UPDATE users SET full_name = ?, email = ?, phone = ?, role = ?, status = 'active' WHERE id = ?");
+                $stmt->execute([$fullName, $email, $phone, $role, $id]);
             }
             logActivity('UPDATE_TEACHER', "Updated teacher details for ID: {$id}", 'users', $id);
             flash('success', "Teacher account '{$fullName}' updated.");
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             flash('warning', 'User account not found.');
         } elseif ($id === currentUserId()) {
             flash('danger', 'Security Restriction: You cannot delete your own active administrator account.');
-        } elseif (strtolower($targetUser['username']) === 'complex' || ($targetUser['role'] === 'admin' && $id === 1)) {
+        } elseif (strtolower($targetUser['username']) === 'sylvester' || strtolower($targetUser['username']) === 'complex' || ($targetUser['role'] === 'admin' && $id === 1)) {
             flash('danger', 'Security Restriction: The primary Super Administrator account cannot be deleted.');
         } else {
             try {
