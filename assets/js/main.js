@@ -3,6 +3,13 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Ensure Bootstrap modals always sit above .modal-backdrop (escape any stacking context)
+    document.addEventListener('show.bs.modal', (e) => {
+        if (e.target && e.target.parentElement !== document.body) {
+            document.body.appendChild(e.target);
+        }
+    });
+
     // Sidebar toggle for mobile
     const toggler = document.getElementById('sidebarToggle');
     const sidebar = document.querySelector('.app-sidebar');

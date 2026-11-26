@@ -334,7 +334,6 @@ a:hover { color: var(--brand-2); }
   transition: margin-left .32s ease;
   width: calc(100% - var(--sidebar-w));
   position: relative;
-  z-index: 1;
 }
 
 /* ==========================================================
