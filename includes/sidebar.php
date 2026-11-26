@@ -157,13 +157,24 @@ $myAssignedClass = ($role === 'teacher') ? getTeacherAssignedClass(currentUserId
 
     <!-- Sidebar Footer -->
     <div class="sidebar-footer">
-        <div>
-            <div style="font-size: 0.8rem; font-weight: 600; color: #f8fafc; line-height: 1.2;">
-                <?= htmlspecialchars($user['full_name'] ?? 'User') ?>
+        <div class="d-flex align-items-center gap-2" style="min-width:0;">
+            <?php
+            $sidebarInitials = '';
+            foreach (array_slice(explode(' ', $user['full_name'] ?? 'U'), 0, 2) as $p) {
+                $sidebarInitials .= strtoupper(mb_substr($p, 0, 1));
+            }
+            ?>
+            <div class="user-avatar-sm" style="width:34px;height:34px;border-radius:10px;font-size:0.72rem;flex-shrink:0;">
+                <?= htmlspecialchars($sidebarInitials ?: 'U') ?>
             </div>
-            <span class="user-badge-role"><?= strtoupper($role ?? 'GUEST') ?></span>
+            <div style="min-width:0;">
+                <div style="font-size:0.78rem;font-weight:650;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;line-height:1.3;">
+                    <?= htmlspecialchars($user['full_name'] ?? 'User') ?>
+                </div>
+                <span class="user-badge-role"><?= strtoupper($role ?? 'GUEST') ?></span>
+            </div>
         </div>
-        <a href="<?= url('logout.php') ?>" title="Log Out" class="text-danger" style="font-size: 1.2rem;">
+        <a href="<?= url('logout.php') ?>" title="Sign Out">
             <i class="bi bi-box-arrow-right"></i>
         </a>
     </div>

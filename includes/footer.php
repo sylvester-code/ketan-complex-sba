@@ -1,8 +1,14 @@
     </div> <!-- /.app-content -->
-    <footer class="text-center py-3 border-top bg-white text-muted small no-print mt-auto">
+
+    <!-- Footer -->
+    <footer class="text-center py-3 border-top no-print mt-auto">
         <div class="container-fluid">
-            &copy; <?= date('Y') ?> <strong><?= htmlspecialchars(getSetting('school_name', 'KETAN M/A B COMPLEX')) ?></strong>. 
-            <?= htmlspecialchars(getSetting('school_tagline', 'School-Based Assessment & Performance Management System')) ?>.
+            <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size:0.78rem; color:#94a3b8;">
+                &copy; <?= date('Y') ?>
+                <strong style="color:#4f46e5;"><?= htmlspecialchars(getSetting('school_name', 'KETAN M/A B COMPLEX')) ?></strong>
+                &mdash;
+                <?= htmlspecialchars(getSetting('school_tagline', 'School-Based Assessment & Performance Management System')) ?>
+            </span>
         </div>
     </footer>
 </main> <!-- /.app-main -->
